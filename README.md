@@ -486,6 +486,29 @@ Tip: if an edit to `plugins/receiver/init.js` does not show up, restart the
 container. Some editors replace the file on save, which breaks a
 single-file bind mount until a restart.
 
+### Make Rig the default theme (optional)
+
+Installing the skin does not change anyone's theme. Every visitor picks
+"Rig" in the theme dropdown, and the choice stays in their browser.
+
+If you run the receiver and want new visitors to start with Rig, that
+is your decision as the administrator. Replace the
+`Plugins.load('rig_skin');` line in `plugins/receiver/init.js` with:
+
+```js
+Plugins.load('rig_skin').then(function () {
+    if (!localStorage.getItem('default_theme_set')) {
+        localStorage.setItem('default_theme_set', '1');
+        UI.setTheme('rig');
+    }
+});
+```
+
+Each browser gets Rig once, on its first visit. After that the visitor's
+own choice is kept: someone who switches to another theme stays on it.
+Updates of the skin and of OpenWebRX+ do not touch `init.js`, so the
+setting stays.
+
 ## Updating
 
 Fetch the update script once:
